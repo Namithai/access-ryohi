@@ -1,2 +1,5 @@
 *.accdb binary
 *.ps1 text eol=crlf
+*.bas text eol=crlf
+# Access が書き出す画面のテキストは UTF-16。git には UTF-8 として記録して差分を読めるようにする
+export/*.txt text working-tree-encoding=UTF-16LE-BOM eol=crlf

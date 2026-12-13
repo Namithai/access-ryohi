@@ -1,0 +1,737 @@
+Version =21
+VersionRequired =20
+PublishOption =1
+Checksum =-1153170289
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    Cycle =1
+    Width =12474
+    ItemSuffix =21
+    Top =600
+    Right =2790
+    Bottom =3690
+    OnUnload ="[Event Procedure]"
+    RecSrcDt = Begin
+        0x28b9121b33a4e640
+    End
+    RecordSource ="申請"
+    Caption ="申請の入力"
+    OnCurrent ="[Event Procedure]"
+    OnClose ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontCharSet =128
+            FontSize =11
+            BorderColor =8355711
+            ForeColor =6710886
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            TextFontCharSet =128
+            Width =1701
+            Height =450
+            FontSize =11
+            FontWeight =400
+            ForeColor =4210752
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackColor =14790982
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderColor =14790982
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverColor =15453059
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedColor =6440976
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeColor =4210752
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeColor =4210752
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin TextBox
+            AddColon = NotDefault
+            FELineBreak = NotDefault
+            TextFontCharSet =128
+            BorderLineStyle =0
+            Width =1701
+            Height =270
+            LabelX =-1701
+            FontSize =11
+            BorderColor =10921638
+            ForeColor =4210752
+            FontName ="ＭＳ Ｐゴシック"
+            AsianLineBreak =1
+            GridlineColor =10921638
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ThemeFontIndex =1
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin ListBox
+            TextFontCharSet =128
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =4210752
+            BorderColor =10921638
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Subform
+            BorderLineStyle =0
+            Width =1701
+            Height =1701
+            BorderColor =10921638
+            GridlineColor =10921638
+            BorderThemeColorIndex =1
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            BorderShade =65.0
+            ShowPageHeaderAndPageFooter =1
+        End
+        Begin Section
+            Height =9185
+            Name ="Detail"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =170
+                    Width =11340
+                    Height =510
+                    FontSize =16
+                    FontWeight =700
+                    Name ="lbl見出し"
+                    Caption ="旅費精算の申請"
+                    GUID = Begin
+                        0x8aa5d02daabd9e47aa3b41c2c3b7c2ec
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =170
+                    LayoutCachedWidth =11624
+                    LayoutCachedHeight =680
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =794
+                    Width =1247
+                    Height =397
+                    Name ="lbl申請ID"
+                    Caption ="申請番号"
+                    GUID = Begin
+                        0xe8526eb65f92ac4e8bc24766dec46ce3
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =1531
+                    LayoutCachedHeight =1191
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =1588
+                    Top =794
+                    Width =1588
+                    Height =425
+                    BackColor =15921906
+                    Name ="txt申請ID"
+                    ControlSource ="申請ID"
+                    GUID = Begin
+                        0xe45ef6e7bef2274687357aecda2cc8ca
+                    End
+
+                    LayoutCachedLeft =1588
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =3176
+                    LayoutCachedHeight =1219
+                    BackThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =3402
+                    Top =794
+                    Width =1247
+                    Height =397
+                    Name ="lbl申請者"
+                    Caption ="申請者"
+                    GUID = Begin
+                        0x9b8bf403f7f63646bfb8d43274866936
+                    End
+                    LayoutCachedLeft =3402
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =4649
+                    LayoutCachedHeight =1191
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =4706
+                    Top =794
+                    Width =1984
+                    Height =425
+                    TabIndex =1
+                    BackColor =15921906
+                    Name ="txt申請者"
+                    GUID = Begin
+                        0x9fe4e4e25d277140ad316ac93728635d
+                    End
+
+                    LayoutCachedLeft =4706
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =6690
+                    LayoutCachedHeight =1219
+                    BackThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =6917
+                    Top =794
+                    Width =1247
+                    Height =397
+                    Name ="lbl申請日"
+                    Caption ="申請日"
+                    GUID = Begin
+                        0xc6245b076f1df14fa473a3999f4fcbf4
+                    End
+                    LayoutCachedLeft =6917
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =8164
+                    LayoutCachedHeight =1191
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =8222
+                    Top =794
+                    Height =425
+                    TabIndex =2
+                    BackColor =15921906
+                    Name ="txt申請日"
+                    ControlSource ="申請日"
+                    Format ="yyyy/mm/dd"
+                    GUID = Begin
+                        0x2551a6782024b143b85a389d00f75879
+                    End
+
+                    LayoutCachedLeft =8222
+                    LayoutCachedTop =794
+                    LayoutCachedWidth =9923
+                    LayoutCachedHeight =1219
+                    BackThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =1304
+                    Width =1247
+                    Height =397
+                    Name ="lbl状態"
+                    Caption ="状態"
+                    GUID = Begin
+                        0x4319536d675e6b45bcb3b20d0999a56a
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =1304
+                    LayoutCachedWidth =1531
+                    LayoutCachedHeight =1701
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =1588
+                    Top =1304
+                    Width =1588
+                    Height =425
+                    TabIndex =3
+                    BackColor =15921906
+                    Name ="txt状態"
+                    ControlSource ="状態"
+                    GUID = Begin
+                        0x8691fed0a8675849b0f652d5a9f099f5
+                    End
+
+                    LayoutCachedLeft =1588
+                    LayoutCachedTop =1304
+                    LayoutCachedWidth =3176
+                    LayoutCachedHeight =1729
+                    BackThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =3402
+                    Top =1304
+                    Width =1247
+                    Height =397
+                    Name ="lbl合計金額"
+                    Caption ="合計金額"
+                    GUID = Begin
+                        0x6e6231ce31d78a469a987d1f734d55a9
+                    End
+                    LayoutCachedLeft =3402
+                    LayoutCachedTop =1304
+                    LayoutCachedWidth =4649
+                    LayoutCachedHeight =1701
+                End
+                Begin TextBox
+                    Locked = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =85
+                    TextAlign =3
+                    TextFontFamily =50
+                    Left =4706
+                    Top =1304
+                    Width =1984
+                    Height =425
+                    TabIndex =4
+                    BackColor =15921906
+                    Name ="txt合計金額"
+                    Format ="#,##0\\円"
+                    GUID = Begin
+                        0xac1d53e259e14c4692ce2b8a43ce5374
+                    End
+
+                    LayoutCachedLeft =4706
+                    LayoutCachedTop =1304
+                    LayoutCachedWidth =6690
+                    LayoutCachedHeight =1729
+                    BackThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =1814
+                    Width =11907
+                    Height =680
+                    FontWeight =700
+                    ForeColor =8388608
+                    Name ="lbl案内"
+                    Caption ="（案内）"
+                    GUID = Begin
+                        0x4cbe48834f95804fa3f38c7eead78f83
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =1814
+                    LayoutCachedWidth =12191
+                    LayoutCachedHeight =2494
+                    ForeThemeColorIndex =-1
+                End
+                Begin Label
+                    OverlapFlags =93
+                    TextFontFamily =50
+                    Left =284
+                    Top =2552
+                    Width =2268
+                    Height =397
+                    FontWeight =700
+                    Name ="lbl明細"
+                    Caption ="明細"
+                    GUID = Begin
+                        0x720716737dc4544883ec656ca8c75ba9
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =2552
+                    LayoutCachedWidth =2552
+                    LayoutCachedHeight =2949
+                End
+                Begin Subform
+                    OverlapFlags =87
+                    Left =284
+                    Top =2948
+                    Width =11907
+                    Height =2552
+                    TabIndex =5
+                    Name ="sub明細"
+                    SourceObject ="Form.F_申請明細_sub"
+                    LinkChildFields ="申請ID"
+                    LinkMasterFields ="申請ID"
+                    GUID = Begin
+                        0xb55adbee022373489ac078caaa682c80
+                    End
+
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =2948
+                    LayoutCachedWidth =12191
+                    LayoutCachedHeight =5500
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =5613
+                    Width =2835
+                    Height =567
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =6
+                    Name ="btn明細追加"
+                    Caption ="明細を1行追加"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x2b26dbe001fda245b91d3a71383962e6
+                    End
+
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =5613
+                    LayoutCachedWidth =3119
+                    LayoutCachedHeight =6180
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =3402
+                    Top =5613
+                    Width =2835
+                    Height =567
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="btn明細削除"
+                    Caption ="選んだ明細を削除"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x7e0bcfda8da89b4f8d244de386c694ed
+                    End
+
+                    LayoutCachedLeft =3402
+                    LayoutCachedTop =5613
+                    LayoutCachedWidth =6237
+                    LayoutCachedHeight =6180
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin Label
+                    OverlapFlags =93
+                    TextFontFamily =50
+                    Left =284
+                    Top =6350
+                    Width =6804
+                    Height =397
+                    FontWeight =700
+                    Name ="lbl履歴"
+                    Caption ="これまでの記録（差し戻しの理由など）"
+                    GUID = Begin
+                        0x05407b13318f9e49892422bdc6508b17
+                    End
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =6350
+                    LayoutCachedWidth =7088
+                    LayoutCachedHeight =6747
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    TabStop = NotDefault
+                    OverlapFlags =87
+                    TextFontFamily =50
+                    ColumnCount =4
+                    Left =284
+                    Top =6747
+                    Width =11907
+                    Height =1361
+                    TabIndex =8
+                    Name ="lst履歴"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="2268;1984;1418;5954"
+                    GUID = Begin
+                        0xcbc8fa6cdb3cd54fb791cd3cf7176b35
+                    End
+
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =6747
+                    LayoutCachedWidth =12191
+                    LayoutCachedHeight =8108
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =284
+                    Top =8392
+                    Width =3402
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =9
+                    Name ="btn申請"
+                    Caption ="上長に申請する"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xc38d5a23d4a15c49bcfe69ceb79b498a
+                    End
+
+                    LayoutCachedLeft =284
+                    LayoutCachedTop =8392
+                    LayoutCachedWidth =3686
+                    LayoutCachedHeight =9016
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =3969
+                    Top =8392
+                    Width =2835
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =10
+                    Name ="btn削除"
+                    Caption ="この下書きを削除"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xc22f35071350bc428488e9975bfc8f90
+                    End
+
+                    LayoutCachedLeft =3969
+                    LayoutCachedTop =8392
+                    LayoutCachedWidth =6804
+                    LayoutCachedHeight =9016
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =9356
+                    Top =8392
+                    Width =2835
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =11
+                    Name ="btn閉じる"
+                    Caption ="閉じる"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x0ac4de24827c1c4eb7f2bca3ac37cd8a
+                    End
+
+                    LayoutCachedLeft =9356
+                    LayoutCachedTop =8392
+                    LayoutCachedWidth =12191
+                    LayoutCachedHeight =9016
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+' =====================================================================
+'  申請入力：明細を入力して上長に申請する（申請者が使う）
+'  直せるのは「下書き」と「差し戻し」のときだけ。
+' =====================================================================
+
+Private 削除した As Boolean
+
+Private Sub Form_Current()
+    画面を整える
+End Sub
+
+Private Function 編集できる() As Boolean
+    編集できる = (Me!状態 = "下書き" Or Me!状態 = "差し戻し") _
+                 And Me!申請者社員ID = 現在の社員ID()
+End Function
+
+Private Sub 画面を整える()
+    Dim 可 As Boolean
+    If IsNull(Me!申請ID) Then Exit Sub
+    可 = 編集できる()
+
+    With Me.sub明細.Form
+        .AllowEdits = 可
+        .AllowAdditions = 可
+        .AllowDeletions = 可
+    End With
+
+    ' 見えなくするボタンにカーソルがあるとエラーになるので、先に「閉じる」へ移す
+    On Error Resume Next
+    Me.btn閉じる.SetFocus
+    On Error GoTo 0
+
+    Me.btn明細追加.Visible = 可
+    Me.btn明細削除.Visible = 可
+    Me.btn申請.Visible = 可
+    Me.btn削除.Visible = 可 And (Me!状態 = "下書き")
+
+    Me.txt申請者 = DLookup("社員名", "社員マスタ", "社員ID=" & Me!申請者社員ID)
+    Me.txt合計金額 = 明細の合計(Me!申請ID)
+    Me.lst履歴.RowSource = 履歴SQL(Me!申請ID)
+
+    Select Case Me!状態
+        Case "下書き"
+            Me.lbl案内.Caption = "「明細を1行追加」をクリックして明細を入力し、最後に「上長に申請する」をクリックしてください。" & _
+                                 "駅を選ぶと運賃が入ります。区間マスタにない区間は、運賃を手で入力してください（往復のときは往復分）。"
+        Case "差し戻し"
+            Me.lbl案内.Caption = "差し戻されました。下の「これまでの記録」で理由を確かめ、明細を直してから「上長に申請する」をクリックしてください。"
+        Case "上長確認中"
+            Me.lbl案内.Caption = "上長が確認しています。確認が終わるまで、この申請は直せません。"
+        Case "経理確認中"
+            Me.lbl案内.Caption = "経理が確認しています。確認が終わるまで、この申請は直せません。"
+        Case "承認済み"
+            Me.lbl案内.Caption = "承認されました。"
+    End Select
+End Sub
+
+' 明細の表で行を保存・削除したときに呼ばれる
+'  （画面全体を読み直すと、明細の表が先頭の行に戻ってしまうので、合計の欄だけ書き換える）
+Public Sub 明細が変わった()
+    Me.txt合計金額 = 合計再計算(Me!申請ID)
+End Sub
+
+Private Sub btn明細追加_Click()
+    Me.sub明細.SetFocus
+    Me.sub明細.Form.利用日.SetFocus
+    DoCmd.GoToRecord , , acNewRec
+End Sub
+
+Private Sub btn明細削除_Click()
+    Dim 明細ID As Long, 説明 As String
+    With Me.sub明細.Form
+        If .NewRecord Or .Recordset.RecordCount = 0 Then
+            MsgBox "削除したい明細の行をクリックして選んでから、「選んだ明細を削除」をクリックしてください。", vbInformation
+            Exit Sub
+        End If
+        明細ID = .Recordset!明細ID
+        説明 = Format(.Recordset!利用日, "yyyy/mm/dd") & "  " & .Recordset!出発駅 & " → " & .Recordset!到着駅
+    End With
+    If MsgBox("次の明細を削除します。よろしいですか？" & vbCrLf & 説明, vbYesNo + vbQuestion) = vbNo Then Exit Sub
+
+    CurrentDb.Execute "DELETE FROM 申請明細 WHERE 明細ID=" & 明細ID, dbFailOnError
+    Me.sub明細.Form.Requery
+    明細が変わった
+End Sub
+
+Private Sub btn申請_Click()
+    Dim 結果 As String
+    If MsgBox("上長に申請します。申請すると、確認が終わるまで直せなくなります。よろしいですか？", _
+              vbYesNo + vbQuestion) = vbNo Then Exit Sub
+    結果 = 申請する(Me!申請ID, 現在の社員ID())
+    If 結果 <> "" Then
+        MsgBox 結果, vbExclamation
+        Exit Sub
+    End If
+    Me.Refresh
+    画面を整える
+    一覧に知らせる
+    MsgBox "申請しました。", vbInformation
+End Sub
+
+Private Sub btn削除_Click()
+    Dim 結果 As String
+    If MsgBox("この下書きを削除します。元に戻せません。よろしいですか？", vbYesNo + vbExclamation) = vbNo Then Exit Sub
+    結果 = 申請削除(Me!申請ID, 現在の社員ID())
+    If 結果 <> "" Then
+        MsgBox 結果, vbExclamation
+        Exit Sub
+    End If
+    削除した = True
+    DoCmd.Close acForm, Me.Name
+End Sub
+
+Private Sub btn閉じる_Click()
+    DoCmd.Close acForm, Me.Name
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+    ' 明細を1件も入れずに閉じた下書きは、残しておいても使わないので削除する
+    If 削除した Then Exit Sub
+    If IsNull(Me!申請ID) Then Exit Sub
+    If Me!状態 = "下書き" And DCount("*", "申請明細", "申請ID=" & Me!申請ID) = 0 Then
+        申請削除 Me!申請ID, 現在の社員ID()
+    End If
+End Sub
+
+Private Sub Form_Close()
+    一覧に知らせる
+End Sub
+
+Private Sub 一覧に知らせる()
+    On Error Resume Next
+    If CurrentProject.AllForms("F_申請一覧").IsLoaded Then Forms("F_申請一覧").一覧更新
+End Sub

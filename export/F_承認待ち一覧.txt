@@ -1,0 +1,272 @@
+Version =21
+VersionRequired =20
+PublishOption =1
+Checksum =-39947715
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    Width =10773
+    ItemSuffix =5
+    Top =600
+    Right =2790
+    Bottom =3690
+    RecSrcDt = Begin
+        0x79b0141b33a4e640
+    End
+    Caption ="承認待ち"
+    OnOpen ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontCharSet =128
+            FontSize =11
+            BorderColor =8355711
+            ForeColor =6710886
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            TextFontCharSet =128
+            Width =1701
+            Height =450
+            FontSize =11
+            FontWeight =400
+            ForeColor =4210752
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackColor =14790982
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderColor =14790982
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverColor =15453059
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedColor =6440976
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeColor =4210752
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeColor =4210752
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin ListBox
+            TextFontCharSet =128
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =4210752
+            BorderColor =10921638
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Section
+            Height =6520
+            Name ="Detail"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =284
+                    Width =9639
+                    Height =567
+                    FontSize =16
+                    FontWeight =700
+                    Name ="lbl見出し"
+                    Caption ="承認待ち"
+                    GUID = Begin
+                        0x14f3f2e425d390489900fbbf5f07d835
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =284
+                    LayoutCachedWidth =10206
+                    LayoutCachedHeight =851
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =907
+                    Width =9639
+                    Height =397
+                    Name ="lbl説明"
+                    Caption ="申請をクリックして選び、「選んだ申請を開く」をクリックしてください。"
+                    GUID = Begin
+                        0x5e71ce6363bf0a4f8f34fde80c084f6d
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =907
+                    LayoutCachedWidth =10206
+                    LayoutCachedHeight =1304
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    ColumnCount =5
+                    Left =567
+                    Top =1361
+                    Width =9639
+                    Height =3969
+                    Name ="lst申請"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="1418;1814;1984;1984;1984"
+                    OnDblClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xd59e211e1ff1c24395ffbbee566f1db6
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =1361
+                    LayoutCachedWidth =10206
+                    LayoutCachedHeight =5330
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =5557
+                    Width =3402
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="btn開く"
+                    Caption ="選んだ申請を開く"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x90c9142b5e78c6448f2cdf97833049c8
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =5557
+                    LayoutCachedWidth =3969
+                    LayoutCachedHeight =6181
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =6804
+                    Top =5557
+                    Width =3402
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="btn戻る"
+                    Caption ="メニューへ戻る"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x03a3778d7f008941a986be73ff934a94
+                    End
+
+                    LayoutCachedLeft =6804
+                    LayoutCachedTop =5557
+                    LayoutCachedWidth =10206
+                    LayoutCachedHeight =6181
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+' =====================================================================
+'  承認待ち一覧（上長・経理が使う）
+'   上長：自分の部下の「上長確認中」の申請
+'   経理：「経理確認中」の申請
+' =====================================================================
+
+Private Sub Form_Open(Cancel As Integer)
+    If 現在の役割() <> "上長" And 現在の役割() <> "経理" Then
+        MsgBox "メニューで、上長か経理の社員を選んでから開いてください。", vbExclamation
+        Cancel = True
+    End If
+End Sub
+
+Private Sub Form_Activate()
+    一覧更新
+End Sub
+
+' 承認の画面を閉じたときにも呼ばれる
+Public Sub 一覧更新()
+    Me.lbl見出し.Caption = 現在の社員名() & " さんの承認待ち（" & 承認待ち件数(現在の社員ID()) & "件）"
+    Me.lst申請.RowSource = _
+        "SELECT a.申請ID AS 申請番号, Format(a.申請日,'yyyy/mm/dd') AS 申請した日, " & _
+        "s.社員名 AS 申請者, Format(a.合計金額,'#,##0') & '円' AS 合計, a.状態 AS 今の状態 " & _
+        "FROM 申請 AS a INNER JOIN 社員マスタ AS s ON a.申請者社員ID=s.社員ID " & _
+        "WHERE " & 承認待ちの条件(現在の社員ID()) & " ORDER BY a.申請日, a.申請ID"
+End Sub
+
+Private Sub btn開く_Click()
+    If IsNull(Me.lst申請) Then
+        MsgBox "一覧の申請をクリックして選んでから、「選んだ申請を開く」をクリックしてください。", vbInformation
+        Exit Sub
+    End If
+    DoCmd.OpenForm "F_承認", , , "申請ID=" & Me.lst申請
+End Sub
+
+Private Sub lst申請_DblClick(Cancel As Integer)
+    btn開く_Click
+End Sub
+
+Private Sub btn戻る_Click()
+    DoCmd.Close acForm, Me.Name
+End Sub

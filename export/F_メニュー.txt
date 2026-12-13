@@ -1,0 +1,343 @@
+Version =21
+VersionRequired =20
+PublishOption =1
+Checksum =-1163644177
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    Width =7938
+    ItemSuffix =7
+    Top =600
+    Right =2790
+    Bottom =3690
+    RecSrcDt = Begin
+        0x46b1dc1a33a4e640
+    End
+    Caption ="メニュー"
+    OnActivate ="[Event Procedure]"
+    OnLoad ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontCharSet =128
+            FontSize =11
+            BorderColor =8355711
+            ForeColor =6710886
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            TextFontCharSet =128
+            Width =1701
+            Height =450
+            FontSize =11
+            FontWeight =400
+            ForeColor =4210752
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackColor =14790982
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderColor =14790982
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverColor =15453059
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedColor =6440976
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeColor =4210752
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeColor =4210752
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin ComboBox
+            AddColon = NotDefault
+            TextFontCharSet =128
+            BorderLineStyle =0
+            Width =1701
+            Height =270
+            LabelX =-1701
+            FontSize =11
+            BorderColor =10921638
+            ForeColor =2102279
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =2
+            ForeShade =50.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Section
+            Height =5103
+            Name ="Detail"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =284
+                    Width =6804
+                    Height =680
+                    FontSize =20
+                    FontWeight =700
+                    Name ="lblタイトル"
+                    Caption ="旅費精算サンプル"
+                    GUID = Begin
+                        0xf6012ca942e7e84eaff4fb16742713eb
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =284
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =964
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =1191
+                    Width =6804
+                    Height =397
+                    Name ="lbl利用者"
+                    Caption ="使う人を選んでください（▼をクリック）"
+                    GUID = Begin
+                        0x30fc5346b008564ab56f81a91c298c84
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =1191
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =1588
+                End
+                Begin ComboBox
+                    LimitToList = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    ColumnCount =2
+                    ListRows =10
+                    ListWidth =5103
+                    Left =567
+                    Top =1644
+                    Width =5103
+                    Height =510
+                    FontSize =13
+                    ColumnInfo ="\"\";\"\";\"\";\"\";\"10\";\"0\""
+                    GUID = Begin
+                        0xa0a7a5d7d260514d93dc3562a1cd96bc
+                    End
+                    Name ="cbo利用者"
+                    RowSourceType ="Table/Query"
+                    RowSource ="SELECT 社員ID, 社員名 & '（' & 役割 & '）' AS 表示名 FROM 社員マスタ ORDER BY 社員ID"
+                    ColumnWidths ="0;4820"
+                    AfterUpdate ="[Event Procedure]"
+                    BaseInfo ="\"SELECT 社員ID, 社員名 & '（' & 役割 & '）' AS 表示名 FROM 社員マスタ ORDER BY 社員ID\";\"社員マスタ\";"
+                        "\"\";\"社員ID\";\"社員名 & '（' & 役割 & '）'\";\"PK_社員マスタ\""
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =1644
+                    LayoutCachedWidth =5670
+                    LayoutCachedHeight =2154
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =2325
+                    Width =6804
+                    Height =454
+                    FontWeight =700
+                    Name ="lbl案内"
+                    Caption ="（案内）"
+                    GUID = Begin
+                        0xff8e579cf9a61b4aabc9d3636196337b
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =2325
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =2779
+                End
+                Begin CommandButton
+                    OverlapFlags =93
+                    TextFontFamily =50
+                    Left =567
+                    Top =2948
+                    Width =6804
+                    Height =737
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="btn申請一覧"
+                    Caption ="自分の申請を見る・新しく申請する"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x517ed8d392939d44b9644345ab5106a5
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =2948
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =3685
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    TextFontFamily =50
+                    Left =567
+                    Top =2948
+                    Width =6804
+                    Height =737
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="btn承認待ち"
+                    Caption ="承認待ちの申請を見る"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xb3be042d6c994a4992239ed135a9baea
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =2948
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =3685
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =4082
+                    Width =6804
+                    Height =567
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="btn閉じる"
+                    Caption ="メニューを閉じる"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x89b8fb44f5922c41b3ade6408c83fad4
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =4082
+                    LayoutCachedWidth =7371
+                    LayoutCachedHeight =4649
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+' =====================================================================
+'  メニュー：使う人を選び、役割に合ったボタンを出す
+' =====================================================================
+
+Private Sub Form_Load()
+    If 現在の社員ID() <> 0 Then Me.cbo利用者 = 現在の社員ID()
+    ボタン表示
+End Sub
+
+Private Sub Form_Activate()
+    ボタン表示
+End Sub
+
+Private Sub cbo利用者_AfterUpdate()
+    If IsNull(Me.cbo利用者) Then Exit Sub
+    利用者を設定 Me.cbo利用者
+    ' 前の人の画面が残らないように、ほかの画面は閉じる
+    他の画面を閉じる
+    ボタン表示
+End Sub
+
+Private Sub btn申請一覧_Click()
+    On Error Resume Next   ' 開けなかったときは、開く側の画面が理由を表示する
+    DoCmd.OpenForm "F_申請一覧"
+End Sub
+
+Private Sub btn承認待ち_Click()
+    On Error Resume Next
+    DoCmd.OpenForm "F_承認待ち一覧"
+End Sub
+
+Private Sub btn閉じる_Click()
+    DoCmd.Close acForm, Me.Name
+End Sub
+
+Private Sub ボタン表示()
+    Dim 役割 As String
+    役割 = 現在の役割()
+
+    Me.btn申請一覧.Visible = (役割 = "申請者")
+    Me.btn承認待ち.Visible = (役割 = "上長" Or 役割 = "経理")
+
+    If 役割 = "" Then
+        Me.lbl案内.Caption = "はじめに、上の一覧から使う人を選んでください。"
+    Else
+        Me.lbl案内.Caption = 現在の社員名() & " さん（" & 役割 & "）として使っています。"
+    End If
+
+    If Me.btn承認待ち.Visible Then
+        Me.btn承認待ち.Caption = "承認待ちの申請を見る（" & 承認待ち件数(現在の社員ID()) & "件）"
+    End If
+End Sub
+
+Private Sub 他の画面を閉じる()
+    Dim i As Integer
+    For i = Forms.Count - 1 To 0 Step -1
+        If Forms(i).Name <> Me.Name Then DoCmd.Close acForm, Forms(i).Name
+    Next
+End Sub

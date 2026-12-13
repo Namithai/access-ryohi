@@ -1,0 +1,302 @@
+Version =21
+VersionRequired =20
+PublishOption =1
+Checksum =603262393
+Begin Form
+    RecordSelectors = NotDefault
+    AutoCenter = NotDefault
+    NavigationButtons = NotDefault
+    AllowDeletions = NotDefault
+    DividingLines = NotDefault
+    AllowAdditions = NotDefault
+    DefaultView =0
+    ScrollBars =0
+    Width =10206
+    ItemSuffix =6
+    Top =600
+    Right =2790
+    Bottom =3690
+    RecSrcDt = Begin
+        0xe361ef1a33a4e640
+    End
+    Caption ="自分の申請"
+    OnOpen ="[Event Procedure]"
+    OnActivate ="[Event Procedure]"
+    FilterOnLoad =0
+    AllowLayoutView =0
+    NoSaveCTIWhenDisabled =1
+    Begin
+        Begin Label
+            BackStyle =0
+            TextFontCharSet =128
+            FontSize =11
+            BorderColor =8355711
+            ForeColor =6710886
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =0
+            BorderTint =50.0
+            ForeThemeColorIndex =0
+            ForeTint =60.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin CommandButton
+            TextFontCharSet =128
+            Width =1701
+            Height =450
+            FontSize =11
+            FontWeight =400
+            ForeColor =4210752
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+            UseTheme =1
+            Shape =1
+            Gradient =12
+            BackColor =14790982
+            BackThemeColorIndex =4
+            BackTint =60.0
+            BorderLineStyle =0
+            BorderColor =14790982
+            BorderThemeColorIndex =4
+            BorderTint =60.0
+            ThemeFontIndex =1
+            HoverColor =15453059
+            HoverThemeColorIndex =4
+            HoverTint =40.0
+            PressedColor =6440976
+            PressedThemeColorIndex =4
+            PressedShade =75.0
+            HoverForeColor =4210752
+            HoverForeThemeColorIndex =0
+            HoverForeTint =75.0
+            PressedForeColor =4210752
+            PressedForeThemeColorIndex =0
+            PressedForeTint =75.0
+        End
+        Begin ListBox
+            TextFontCharSet =128
+            BorderLineStyle =0
+            Width =1701
+            Height =1417
+            LabelX =-1701
+            FontSize =11
+            ForeColor =4210752
+            BorderColor =10921638
+            FontName ="ＭＳ Ｐゴシック"
+            GridlineColor =10921638
+            AllowValueListEdits =1
+            InheritValueList =1
+            ThemeFontIndex =1
+            BackThemeColorIndex =1
+            BorderThemeColorIndex =1
+            BorderShade =65.0
+            ForeThemeColorIndex =0
+            ForeTint =75.0
+            GridlineThemeColorIndex =1
+            GridlineShade =65.0
+        End
+        Begin Section
+            Height =6520
+            Name ="Detail"
+            Begin
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =284
+                    Width =9072
+                    Height =567
+                    FontSize =16
+                    FontWeight =700
+                    Name ="lbl見出し"
+                    Caption ="自分の申請"
+                    GUID = Begin
+                        0xb650b9d55fb00440883bbe6b417dbc6d
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =284
+                    LayoutCachedWidth =9639
+                    LayoutCachedHeight =851
+                End
+                Begin Label
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =907
+                    Width =9072
+                    Height =397
+                    Name ="lbl説明"
+                    Caption ="申請をクリックして選び、「選んだ申請を開く」をクリックしてください。"
+                    GUID = Begin
+                        0x95559d9b1282ad4c93397b5cabf44626
+                    End
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =907
+                    LayoutCachedWidth =9639
+                    LayoutCachedHeight =1304
+                End
+                Begin ListBox
+                    ColumnHeads = NotDefault
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    ColumnCount =4
+                    Left =567
+                    Top =1361
+                    Width =9072
+                    Height =3969
+                    Name ="lst申請"
+                    RowSourceType ="Table/Query"
+                    ColumnWidths ="1418;1984;1984;2268"
+                    OnDblClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xbd99b967e86b44449ad2980b752293a3
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =1361
+                    LayoutCachedWidth =9639
+                    LayoutCachedHeight =5330
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =567
+                    Top =5557
+                    Width =2835
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =1
+                    Name ="btn開く"
+                    Caption ="選んだ申請を開く"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x1bf979ea99552a45b65c4407b23b40ec
+                    End
+
+                    LayoutCachedLeft =567
+                    LayoutCachedTop =5557
+                    LayoutCachedWidth =3402
+                    LayoutCachedHeight =6181
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =3686
+                    Top =5557
+                    Width =2835
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =2
+                    Name ="btn新規"
+                    Caption ="新しく申請する"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0xb920bc9a43ed704f9b1cb4b8c54f5c74
+                    End
+
+                    LayoutCachedLeft =3686
+                    LayoutCachedTop =5557
+                    LayoutCachedWidth =6521
+                    LayoutCachedHeight =6181
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =6804
+                    Top =5557
+                    Width =2835
+                    Height =624
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =3
+                    Name ="btn戻る"
+                    Caption ="メニューへ戻る"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x9004b56145d07447b0fe3be5ee7d6646
+                    End
+
+                    LayoutCachedLeft =6804
+                    LayoutCachedTop =5557
+                    LayoutCachedWidth =9639
+                    LayoutCachedHeight =6181
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+            End
+        End
+    End
+End
+CodeBehindForm
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+' =====================================================================
+'  申請一覧：自分の申請の一覧（申請者が使う）
+' =====================================================================
+
+Private Sub Form_Open(Cancel As Integer)
+    If 現在の役割() <> "申請者" Then
+        MsgBox "メニューで、申請者の社員を選んでから開いてください。", vbExclamation
+        Cancel = True
+    End If
+End Sub
+
+Private Sub Form_Activate()
+    一覧更新
+End Sub
+
+' 申請入力の画面を閉じたときにも呼ばれる
+Public Sub 一覧更新()
+    Me.lbl見出し.Caption = 現在の社員名() & " さんの申請"
+    Me.lst申請.RowSource = _
+        "SELECT 申請ID AS 申請番号, Format(申請日,'yyyy/mm/dd') AS 申請した日, " & _
+        "状態 AS 今の状態, Format(合計金額,'#,##0') & '円' AS 合計 " & _
+        "FROM 申請 WHERE 申請者社員ID=" & 現在の社員ID() & " ORDER BY 申請ID DESC"
+End Sub
+
+Private Sub btn開く_Click()
+    If IsNull(Me.lst申請) Then
+        MsgBox "一覧の申請をクリックして選んでから、「選んだ申請を開く」をクリックしてください。", vbInformation
+        Exit Sub
+    End If
+    DoCmd.OpenForm "F_申請入力", , , "申請ID=" & Me.lst申請
+End Sub
+
+Private Sub lst申請_DblClick(Cancel As Integer)
+    btn開く_Click
+End Sub
+
+Private Sub btn新規_Click()
+    Dim 新しいID As Long
+    新しいID = 申請作成(現在の社員ID())
+    一覧更新
+    DoCmd.OpenForm "F_申請入力", , , "申請ID=" & 新しいID
+End Sub
+
+Private Sub btn戻る_Click()
+    DoCmd.Close acForm, Me.Name
+End Sub
