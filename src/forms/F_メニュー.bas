@@ -40,8 +40,8 @@ Private Sub ボタン表示()
     Dim 役割 As String
     役割 = 現在の役割()
 
-    Me.btn申請一覧.Visible = (役割 = "申請者")
-    Me.btn承認待ち.Visible = (役割 = "上長" Or 役割 = "経理")
+    Me.btn申請一覧.Visible = (役割 = 役割_申請者)
+    Me.btn承認待ち.Visible = (役割 = 役割_上長 Or 役割 = 役割_経理)
 
     If 役割 = "" Then
         Me.lbl案内.Caption = "はじめに、上の一覧から使う人を選んでください。"

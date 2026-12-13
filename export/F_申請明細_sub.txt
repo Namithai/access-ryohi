@@ -1,7 +1,7 @@
 Version =21
 VersionRequired =20
 PublishOption =1
-Checksum =-1000634838
+Checksum =-398341471
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -16,7 +16,7 @@ Begin Form
     Bottom =3045
     AfterDelConfirm ="[Event Procedure]"
     RecSrcDt = Begin
-        0x51a7da1a33a4e640
+        0x624889af34a4e640
     End
     RecordSource ="SELECT * FROM 申請明細 ORDER BY 利用日, 明細ID"
     Caption ="明細"
@@ -89,7 +89,7 @@ Begin Form
                     AfterUpdate ="[Event Procedure]"
                     DefaultValue ="Date()"
                     GUID = Begin
-                        0x958f704527a5f44e91e49cb0a81f2eee
+                        0x3280efdb8480e64e979077b4daeec009
                     End
 
                     LayoutCachedLeft =170
@@ -108,7 +108,7 @@ Begin Form
                     TabIndex =1
                     ColumnInfo ="\"\";\"\";\"10\";\"510\""
                     GUID = Begin
-                        0xdfd9824d4f0bd14aa7a9ddc17b4c770d
+                        0x9c5d74012f70554eb078fff7a03522f4
                     End
                     Name ="出発駅"
                     ControlSource ="出発駅"
@@ -132,7 +132,7 @@ Begin Form
                     TabIndex =2
                     ColumnInfo ="\"\";\"\";\"10\";\"510\""
                     GUID = Begin
-                        0xd751020c082e1b4ea187b186f9288e55
+                        0x1572bcea9ce5f24bb0cb844ae4b13792
                     End
                     Name ="到着駅"
                     ControlSource ="到着駅"
@@ -155,7 +155,7 @@ Begin Form
                     Height =397
                     TabIndex =3
                     GUID = Begin
-                        0xc7cc732a7b10e14b87cd4933e3c91e9d
+                        0x9cc1054362e4944ab81fffc6d6e9fab0
                     End
                     Name ="片道往復"
                     ControlSource ="片道往復"
@@ -182,7 +182,7 @@ Begin Form
                     Format ="#,##0"
                     AfterUpdate ="[Event Procedure]"
                     GUID = Begin
-                        0x9a855847dbada4459e8435192a4ff633
+                        0xcc4e6b822fc47042a1141242b1cf744d
                     End
 
                     LayoutCachedLeft =170
@@ -201,7 +201,7 @@ Begin Form
                     Name ="目的"
                     ControlSource ="目的"
                     GUID = Begin
-                        0x8982e9e9f27c5346acff1447652905fc
+                        0x5882db8da8e0344daab3517dbc37faf2
                     End
 
                     LayoutCachedLeft =170
@@ -221,7 +221,7 @@ Begin Form
                     Name ="運賃取得元"
                     ControlSource ="運賃取得元"
                     GUID = Begin
-                        0xc20f6ea3f31f6641b4e61f1a028ababe
+                        0x5c50b231c5a1564eb85bbfa6e6dd0c2f
                     End
 
                     LayoutCachedLeft =170
@@ -244,7 +244,13 @@ Option Explicit
 ' =====================================================================
 '  申請明細（申請入力・承認の画面の中に表示する表）
 '  駅や片道・往復を選ぶと、mod運賃 の 運賃取得 で運賃を入れる。
+'  行を保存する前のチェックは、mod入力チェック の 明細のチェック を呼ぶ。
 ' =====================================================================
+
+' 運賃を設定し直すきっかけになった項目
+Private Const 変更_区間 As String = "区間"
+Private Const 変更_片道往復 As String = "片道往復"
+Private Const 変更_利用日 As String = "利用日"
 
 Private Sub Form_Load()
     Me.利用日.ColumnWidth = 1400
@@ -257,29 +263,28 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub 利用日_AfterUpdate()
-    運賃を設定 "利用日"
+    運賃を設定 変更_利用日
 End Sub
 
 Private Sub 出発駅_AfterUpdate()
     Me.出発駅 = 駅名をそろえる(Me.出発駅)
-    運賃を設定 "区間"
+    運賃を設定 変更_区間
 End Sub
 
 Private Sub 到着駅_AfterUpdate()
     Me.到着駅 = 駅名をそろえる(Me.到着駅)
-    運賃を設定 "区間"
+    運賃を設定 変更_区間
 End Sub
 
 Private Sub 片道往復_AfterUpdate()
-    運賃を設定 "片道往復"
+    運賃を設定 変更_片道往復
 End Sub
 
 ' 運賃を手で入れた・直したときは「手入力」として記録する
 Private Sub 運賃_AfterUpdate()
-    Me.運賃取得元 = "手入力"
+    Me.運賃取得元 = 取得元_手入力
 End Sub
 
-' 変わった項目：区間／片道往復／利用日
 Private Sub 運賃を設定(ByVal 変わった項目 As String)
     Dim 片道 As Variant
     If Nz(Me.出発駅, "") = "" Or Nz(Me.到着駅, "") = "" Then Exit Sub
@@ -287,37 +292,29 @@ Private Sub 運賃を設定(ByVal 変わった項目 As String)
     片道 = 運賃取得(Me.出発駅, Me.到着駅, Me.利用日)
 
     If Not IsNull(片道) Then
-        Me.運賃 = 明細の運賃(片道, Nz(Me.片道往復, "片道"))
+        Me.運賃 = 明細の運賃(片道, Nz(Me.片道往復, 区分_片道))
         Me.運賃取得元 = 現在の運賃取得元()
-    ElseIf 変わった項目 = "区間" Then
+    ElseIf 変わった項目 = 変更_区間 Then
         Me.運賃 = Null
-        Me.運賃取得元 = "手入力"
+        Me.運賃取得元 = 取得元_手入力
         MsgBox "この区間は区間マスタにありません。" & vbCrLf & _
                "「運賃」の欄に金額を入力してください（往復のときは往復分の金額）。", vbInformation
-    ElseIf 変わった項目 = "片道往復" Then
+    ElseIf 変わった項目 = 変更_片道往復 Then
         MsgBox "手入力の運賃は自動では変わりません。" & vbCrLf & _
                "「運賃」の欄の金額を確かめてください（往復のときは往復分の金額）。", vbInformation
     End If
 End Sub
 
+' 行を保存する直前のチェック（チェックの決まりは mod入力チェック にある）
 Private Sub Form_BeforeUpdate(Cancel As Integer)
-    Dim 足りない As String
-    If IsNull(Me.利用日) Then 足りない = 足りない & "・利用日" & vbCrLf
-    If Nz(Me.出発駅, "") = "" Then 足りない = 足りない & "・出発駅" & vbCrLf
-    If Nz(Me.到着駅, "") = "" Then 足りない = 足りない & "・到着駅" & vbCrLf
-    If Nz(Me.片道往復, "") = "" Then 足りない = 足りない & "・片道往復" & vbCrLf
-    If IsNull(Me.運賃) Then 足りない = 足りない & "・運賃" & vbCrLf
-    If 足りない <> "" Then
-        MsgBox "次の項目を入力してください。" & vbCrLf & 足りない, vbExclamation
+    Dim 問題 As String
+    問題 = 明細のチェック(Me.利用日, Me.出発駅, Me.到着駅, Me.片道往復, Me.運賃)
+    If 問題 <> "" Then
+        MsgBox "この行は保存できません。次の点を直してください。" & vbCrLf & vbCrLf & 問題, vbExclamation
         Cancel = True
         Exit Sub
     End If
-    If 駅名をそろえる(Me.出発駅) = 駅名をそろえる(Me.到着駅) Then
-        MsgBox "出発駅と到着駅が同じです。", vbExclamation
-        Cancel = True
-        Exit Sub
-    End If
-    If Nz(Me.運賃取得元, "") = "" Then Me.運賃取得元 = "手入力"
+    If Nz(Me.運賃取得元, "") = "" Then Me.運賃取得元 = 取得元_手入力
 End Sub
 
 Private Sub Form_AfterUpdate()

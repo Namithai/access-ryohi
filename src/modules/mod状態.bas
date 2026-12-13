@@ -14,18 +14,35 @@ Option Explicit
 '  戻り値が String の関数は、うまくいったら ""、できなかったらその理由を返す。
 ' =====================================================================
 
+' --- 状態の名前（申請の「状態」に入る値） -------------------------------
+Public Const 状態_下書き As String = "下書き"
+Public Const 状態_上長確認中 As String = "上長確認中"
+Public Const 状態_経理確認中 As String = "経理確認中"
+Public Const 状態_承認済み As String = "承認済み"
+Public Const 状態_差し戻し As String = "差し戻し"
+
+' --- 操作の名前（承認履歴の「操作」に入る値） ---------------------------
+Public Const 操作_申請 As String = "申請"
+Public Const 操作_承認 As String = "承認"
+Public Const 操作_差し戻し As String = "差し戻し"
+
 ' 新しい申請（下書き）を作り、申請IDを返す
 Public Function 申請作成(ByVal 社員ID As Long) As Long
     Dim db As DAO.Database
     Set db = CurrentDb
     db.Execute "INSERT INTO 申請 (申請者社員ID, 申請日, 状態, 合計金額) " & _
-               "VALUES (" & 社員ID & ", Date(), '下書き', 0)", dbFailOnError
+               "VALUES (" & 社員ID & ", Date(), " & SQL文字列(状態_下書き) & ", 0)", dbFailOnError
     申請作成 = db.OpenRecordset("SELECT @@IDENTITY")(0)
+End Function
+
+' 申請者が直せる状態か（下書き・差し戻し）
+Public Function 直せる状態か(ByVal 状態 As Variant) As Boolean
+    直せる状態か = (Nz(状態, "") = 状態_下書き Or Nz(状態, "") = 状態_差し戻し)
 End Function
 
 ' 申請者が上長に申請する（下書き・差し戻しのとき）
 Public Function 申請する(ByVal 申請ID As Long, ByVal 社員ID As Long) As String
-    Dim 状態 As Variant
+    Dim 状態 As Variant, エラー As String
     状態 = DLookup("状態", "申請", "申請ID=" & 申請ID)
     If IsNull(状態) Then
         申請する = "申請が見つかりません。"
@@ -35,7 +52,7 @@ Public Function 申請する(ByVal 申請ID As Long, ByVal 社員ID As Long) As 
         申請する = "自分の申請だけ申請できます。"
         Exit Function
     End If
-    If 状態 <> "下書き" And 状態 <> "差し戻し" Then
+    If Not 直せる状態か(状態) Then
         申請する = "この申請は、すでに申請しています（今の状態：" & 状態 & "）。"
         Exit Function
     End If
@@ -43,20 +60,15 @@ Public Function 申請する(ByVal 申請ID As Long, ByVal 社員ID As Long) As 
         申請する = "社員マスタに上長が登録されていないため、申請できません。"
         Exit Function
     End If
-    If DCount("*", "申請明細", "申請ID=" & 申請ID) = 0 Then
-        申請する = "明細が1件もありません。明細を入力してから申請してください。"
-        Exit Function
-    End If
-    If DCount("*", "申請明細", "申請ID=" & 申請ID & " AND 運賃 Is Null") > 0 Then
-        申請する = "運賃が空の明細があります。入力してから申請してください。"
-        Exit Function
-    End If
-    If DCount("*", "申請明細", "申請ID=" & 申請ID & " AND Trim(Nz(目的,''))=''") > 0 Then
-        申請する = "目的（訪問先など）が空の明細があります。入力してから申請してください。"
+
+    ' 明細の中身のチェックは mod入力チェック にまとめてある
+    エラー = 申請のエラー(申請ID)
+    If エラー <> "" Then
+        申請する = "申請できません。次の点を直してください。" & vbCrLf & vbCrLf & エラー
         Exit Function
     End If
 
-    申請する = 状態を変える(申請ID, 社員ID, CStr(状態), "上長確認中", "申請", "", True)
+    申請する = 状態を変える(申請ID, 社員ID, CStr(状態), 状態_上長確認中, 操作_申請, "", True)
 End Function
 
 ' この社員が、この申請を承認・差し戻しできるか。できるなら ""、できないなら理由。
@@ -70,15 +82,15 @@ Public Function 承認できるか(ByVal 申請ID As Long, ByVal 社員ID As Lon
     End If
 
     Select Case 状態
-        Case "上長確認中"
+        Case 状態_上長確認中
             申請者 = DLookup("申請者社員ID", "申請", "申請ID=" & 申請ID)
             上長 = DLookup("上長社員ID", "社員マスタ", "社員ID=" & Nz(申請者, 0))
-            If Nz(役割, "") <> "上長" Or Nz(上長, 0) <> 社員ID Then
+            If Nz(役割, "") <> 役割_上長 Or Nz(上長, 0) <> 社員ID Then
                 承認できるか = "この申請は、申請者の上長が確認します。"
                 Exit Function
             End If
-        Case "経理確認中"
-            If Nz(役割, "") <> "経理" Then
+        Case 状態_経理確認中
+            If Nz(役割, "") <> 役割_経理 Then
                 承認できるか = "この申請は、経理が確認します。"
                 Exit Function
             End If
@@ -99,12 +111,12 @@ Public Function 承認する(ByVal 申請ID As Long, ByVal 社員ID As Long, _
         Exit Function
     End If
     状態 = DLookup("状態", "申請", "申請ID=" & 申請ID)
-    If 状態 = "上長確認中" Then
-        次の状態 = "経理確認中"
+    If 状態 = 状態_上長確認中 Then
+        次の状態 = 状態_経理確認中
     Else
-        次の状態 = "承認済み"
+        次の状態 = 状態_承認済み
     End If
-    承認する = 状態を変える(申請ID, 社員ID, 状態, 次の状態, "承認", コメント, False)
+    承認する = 状態を変える(申請ID, 社員ID, 状態, 次の状態, 操作_承認, コメント, False)
 End Function
 
 ' 上長・経理が差し戻す（理由のコメントが必要）
@@ -121,12 +133,12 @@ Public Function 差し戻す(ByVal 申請ID As Long, ByVal 社員ID As Long, _
         Exit Function
     End If
     状態 = DLookup("状態", "申請", "申請ID=" & 申請ID)
-    差し戻す = 状態を変える(申請ID, 社員ID, 状態, "差し戻し", "差し戻し", コメント, False)
+    差し戻す = 状態を変える(申請ID, 社員ID, 状態, 状態_差し戻し, 操作_差し戻し, コメント, False)
 End Function
 
 ' 下書きを削除する（一度も申請していない、自分の下書きだけ）
 Public Function 申請削除(ByVal 申請ID As Long, ByVal 社員ID As Long) As String
-    If Nz(DLookup("状態", "申請", "申請ID=" & 申請ID), "") <> "下書き" Then
+    If Nz(DLookup("状態", "申請", "申請ID=" & 申請ID), "") <> 状態_下書き Then
         申請削除 = "削除できるのは下書きだけです。"
         Exit Function
     End If
@@ -135,7 +147,8 @@ Public Function 申請削除(ByVal 申請ID As Long, ByVal 社員ID As Long) As 
         Exit Function
     End If
     ' 明細は、リレーションの設定で一緒に削除される
-    CurrentDb.Execute "DELETE FROM 申請 WHERE 申請ID=" & 申請ID & " AND 状態='下書き'", dbFailOnError
+    CurrentDb.Execute "DELETE FROM 申請 WHERE 申請ID=" & 申請ID & _
+                      " AND 状態=" & SQL文字列(状態_下書き), dbFailOnError
     申請削除 = ""
 End Function
 
@@ -144,10 +157,10 @@ End Function
 ' 承認待ち一覧の条件（申請 AS a と 社員マスタ AS s をつないだときの WHERE）
 Public Function 承認待ちの条件(ByVal 社員ID As Long) As String
     Select Case Nz(DLookup("役割", "社員マスタ", "社員ID=" & 社員ID), "")
-        Case "上長"
-            承認待ちの条件 = "a.状態='上長確認中' AND s.上長社員ID=" & 社員ID
-        Case "経理"
-            承認待ちの条件 = "a.状態='経理確認中'"
+        Case 役割_上長
+            承認待ちの条件 = "a.状態=" & SQL文字列(状態_上長確認中) & " AND s.上長社員ID=" & 社員ID
+        Case 役割_経理
+            承認待ちの条件 = "a.状態=" & SQL文字列(状態_経理確認中)
         Case Else
             承認待ちの条件 = "False"
     End Select

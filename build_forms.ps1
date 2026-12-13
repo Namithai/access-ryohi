@@ -5,7 +5,7 @@
 #  使い方 : 先に create_tables.ps1 を実行してから、
 #           PowerShell で  .\build_forms.ps1  を実行
 #  元にするファイル:
-#    src\modules\*.bas  … 標準モジュール（運賃取得・状態の変更・共通処理）
+#    src\modules\*.bas  … 標準モジュール（運賃取得・入力チェック・状態の変更・共通処理）
 #    src\forms\*.bas    … 各画面のVBA
 #    画面の配置（ボタンの位置など）は、このスクリプトの中に書いてあります。
 #  書き出すファイル:
@@ -31,7 +31,7 @@ $acDetail = 0
 $acCmdCompileAndSaveAllModules = 126
 
 $formNames   = @('F_メニュー', 'F_申請一覧', 'F_申請入力', 'F_承認待ち一覧', 'F_承認', 'F_申請明細_sub')
-$moduleNames = @('mod共通', 'mod運賃', 'mod状態')
+$moduleNames = @('mod共通', 'mod運賃', 'mod入力チェック', 'mod状態')
 
 if (-not (Test-Path $dbPath))  { throw '旅費精算サンプル.accdb がありません。先に create_tables.ps1 を実行してください。' }
 if (Test-Path $lockPath)       { throw '旅費精算サンプル.accdb が開かれています。Access を閉じてから実行してください。' }
@@ -271,6 +271,7 @@ try {
     Add-ApplicationHeader $f '旅費精算の申請'
     Add-Button $f 'btn明細追加' '明細を1行追加' 0.5 9.9 5 1.0
     Add-Button $f 'btn明細削除' '選んだ明細を削除' 6 9.9 5 1.0
+    Add-Button $f 'btn確認' '入力内容を確認して保存' 14.5 9.9 7 1.0
     Add-History $f 11.2
     Add-Button $f 'btn申請' '上長に申請する' 0.5 14.8 6 1.1
     Add-Button $f 'btn削除' 'この下書きを削除' 7 14.8 5 1.1

@@ -6,7 +6,7 @@ Option Explicit
 ' =====================================================================
 
 Private Sub Form_Open(Cancel As Integer)
-    If 現在の役割() <> "申請者" Then
+    If 現在の役割() <> 役割_申請者 Then
         MsgBox "メニューで、申請者の社員を選んでから開いてください。", vbExclamation
         Cancel = True
     End If

@@ -8,13 +8,22 @@ Option Explicit
 '  画面などは 運賃取得 関数だけを呼び、区間マスタを直接読みません。
 '
 '  「駅すぱあと API」に差し替えるときは：
-'   1. 下の 運賃取得方式 を "駅すぱあと" にする
+'   1. 下の 運賃取得方式 を 取得元_駅すぱあと にする
 '   2. 駅すぱあとから取得 の中身を書く
 '  画面や申請明細の作りは、変える必要がありません。
 ' =====================================================================
 
-' 今の運賃の取り方（申請明細の「運賃取得元」にもこの値が入ります）
-Public Const 運賃取得方式 As String = "区間マスタ"
+' --- 運賃取得元の名前（申請明細の「運賃取得元」に入る値） --------------
+Public Const 取得元_区間マスタ As String = "区間マスタ"
+Public Const 取得元_駅すぱあと As String = "駅すぱあと"
+Public Const 取得元_手入力 As String = "手入力"
+
+' --- 片道・往復（申請明細の「片道往復」に入る値） -----------------------
+Public Const 区分_片道 As String = "片道"
+Public Const 区分_往復 As String = "往復"
+
+' 今の運賃の取り方
+Public Const 運賃取得方式 As String = 取得元_区間マスタ
 
 ' 片道運賃を返す。見つからないときは Null を返す。
 '   利用日：今は使っていません（駅すぱあとでは日付で運賃が変わるため用意）
@@ -28,9 +37,9 @@ Public Function 運賃取得(ByVal 出発駅 As String, ByVal 到着駅 As Strin
     End If
 
     Select Case 運賃取得方式
-        Case "区間マスタ"
+        Case 取得元_区間マスタ
             運賃取得 = 区間マスタから取得(出発駅, 到着駅)
-        Case "駅すぱあと"
+        Case 取得元_駅すぱあと
             運賃取得 = 駅すぱあとから取得(出発駅, 到着駅, 利用日)
         Case Else
             Err.Raise vbObjectError + 1, "運賃取得", _
@@ -45,7 +54,7 @@ End Function
 
 ' 明細の運賃：片道ならそのまま、往復なら2倍
 Public Function 明細の運賃(ByVal 片道運賃 As Currency, ByVal 片道往復 As String) As Currency
-    If 片道往復 = "往復" Then
+    If 片道往復 = 区分_往復 Then
         明細の運賃 = 片道運賃 * 2
     Else
         明細の運賃 = 片道運賃

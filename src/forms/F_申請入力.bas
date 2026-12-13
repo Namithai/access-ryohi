@@ -13,8 +13,7 @@ Private Sub Form_Current()
 End Sub
 
 Private Function 編集できる() As Boolean
-    編集できる = (Me!状態 = "下書き" Or Me!状態 = "差し戻し") _
-                 And Me!申請者社員ID = 現在の社員ID()
+    編集できる = 直せる状態か(Me!状態) And Me!申請者社員ID = 現在の社員ID()
 End Function
 
 Private Sub 画面を整える()
@@ -35,24 +34,25 @@ Private Sub 画面を整える()
 
     Me.btn明細追加.Visible = 可
     Me.btn明細削除.Visible = 可
+    Me.btn確認.Visible = 可
     Me.btn申請.Visible = 可
-    Me.btn削除.Visible = 可 And (Me!状態 = "下書き")
+    Me.btn削除.Visible = 可 And (Me!状態 = 状態_下書き)
 
     Me.txt申請者 = DLookup("社員名", "社員マスタ", "社員ID=" & Me!申請者社員ID)
     Me.txt合計金額 = 明細の合計(Me!申請ID)
     Me.lst履歴.RowSource = 履歴SQL(Me!申請ID)
 
     Select Case Me!状態
-        Case "下書き"
+        Case 状態_下書き
             Me.lbl案内.Caption = "「明細を1行追加」をクリックして明細を入力し、最後に「上長に申請する」をクリックしてください。" & _
                                  "駅を選ぶと運賃が入ります。区間マスタにない区間は、運賃を手で入力してください（往復のときは往復分）。"
-        Case "差し戻し"
+        Case 状態_差し戻し
             Me.lbl案内.Caption = "差し戻されました。下の「これまでの記録」で理由を確かめ、明細を直してから「上長に申請する」をクリックしてください。"
-        Case "上長確認中"
+        Case 状態_上長確認中
             Me.lbl案内.Caption = "上長が確認しています。確認が終わるまで、この申請は直せません。"
-        Case "経理確認中"
+        Case 状態_経理確認中
             Me.lbl案内.Caption = "経理が確認しています。確認が終わるまで、この申請は直せません。"
-        Case "承認済み"
+        Case 状態_承認済み
             Me.lbl案内.Caption = "承認されました。"
     End Select
 End Sub
@@ -86,10 +86,38 @@ Private Sub btn明細削除_Click()
     明細が変わった
 End Sub
 
+' 入力中の明細を保存し、申請全体をチェックして結果を見せる
+Private Sub btn確認_Click()
+    Dim エラー As String, 注意 As String, 文 As String
+
+    ' 明細の表で入力中の行があれば保存する（保存できないときは、行のチェックが理由を出す）
+    If Not 入力中の明細を保存() Then Exit Sub
+
+    エラー = 申請のエラー(Me!申請ID)
+    注意 = 申請の注意(Me!申請ID)
+
+    If エラー = "" And 注意 = "" Then
+        MsgBox "保存しました。入力内容に問題はありません。" & vbCrLf & _
+               "「上長に申請する」をクリックすると申請できます。", vbInformation
+        Exit Sub
+    End If
+
+    文 = "保存しました。"
+    If エラー <> "" Then 文 = 文 & vbCrLf & vbCrLf & "【申請する前に直してください】" & vbCrLf & エラー
+    If 注意 <> "" Then 文 = 文 & vbCrLf & vbCrLf & "【確かめてください】" & vbCrLf & 注意
+    MsgBox 文, IIf(エラー <> "", vbExclamation, vbInformation)
+End Sub
+
 Private Sub btn申請_Click()
-    Dim 結果 As String
-    If MsgBox("上長に申請します。申請すると、確認が終わるまで直せなくなります。よろしいですか？", _
-              vbYesNo + vbQuestion) = vbNo Then Exit Sub
+    Dim 結果 As String, 注意 As String, 確認文 As String
+
+    If Not 入力中の明細を保存() Then Exit Sub
+
+    確認文 = "上長に申請します。申請すると、確認が終わるまで直せなくなります。よろしいですか？"
+    注意 = 申請の注意(Me!申請ID)
+    If 注意 <> "" Then 確認文 = "【確かめてください】" & vbCrLf & 注意 & vbCrLf & 確認文
+    If MsgBox(確認文, vbYesNo + vbQuestion) = vbNo Then Exit Sub
+
     結果 = 申請する(Me!申請ID, 現在の社員ID())
     If 結果 <> "" Then
         MsgBox 結果, vbExclamation
@@ -117,11 +145,22 @@ Private Sub btn閉じる_Click()
     DoCmd.Close acForm, Me.Name
 End Sub
 
+' 明細の表で入力中の行を保存する。保存できなかったら False。
+Private Function 入力中の明細を保存() As Boolean
+    On Error GoTo Fail
+    If Me.sub明細.Form.Dirty Then Me.sub明細.Form.Dirty = False
+    入力中の明細を保存 = True
+    Exit Function
+Fail:
+    ' 行のチェック（明細の表の BeforeUpdate）が保存を止めたとき。理由はそちらで表示済み。
+    入力中の明細を保存 = False
+End Function
+
 Private Sub Form_Unload(Cancel As Integer)
     ' 明細を1件も入れずに閉じた下書きは、残しておいても使わないので削除する
     If 削除した Then Exit Sub
     If IsNull(Me!申請ID) Then Exit Sub
-    If Me!状態 = "下書き" And DCount("*", "申請明細", "申請ID=" & Me!申請ID) = 0 Then
+    If Me!状態 = 状態_下書き And DCount("*", "申請明細", "申請ID=" & Me!申請ID) = 0 Then
         申請削除 Me!申請ID, 現在の社員ID()
     End If
 End Sub

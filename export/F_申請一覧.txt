@@ -1,7 +1,7 @@
 Version =21
 VersionRequired =20
 PublishOption =1
-Checksum =603262393
+Checksum =-765222145
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -17,7 +17,7 @@ Begin Form
     Right =2790
     Bottom =3690
     RecSrcDt = Begin
-        0xe361ef1a33a4e640
+        0x516b9aaf34a4e640
     End
     Caption ="自分の申請"
     OnOpen ="[Event Procedure]"
@@ -118,7 +118,7 @@ Begin Form
                     Name ="lbl見出し"
                     Caption ="自分の申請"
                     GUID = Begin
-                        0xb650b9d55fb00440883bbe6b417dbc6d
+                        0x07a4adae37e4354599ac70cc34e91dd7
                     End
                     LayoutCachedLeft =567
                     LayoutCachedTop =284
@@ -135,7 +135,7 @@ Begin Form
                     Name ="lbl説明"
                     Caption ="申請をクリックして選び、「選んだ申請を開く」をクリックしてください。"
                     GUID = Begin
-                        0x95559d9b1282ad4c93397b5cabf44626
+                        0xb2dd133d56ea824aa97575e6772485f0
                     End
                     LayoutCachedLeft =567
                     LayoutCachedTop =907
@@ -156,7 +156,7 @@ Begin Form
                     ColumnWidths ="1418;1984;1984;2268"
                     OnDblClick ="[Event Procedure]"
                     GUID = Begin
-                        0xbd99b967e86b44449ad2980b752293a3
+                        0xc925632cb9b8bd4d9e44e954a963ddce
                     End
 
                     LayoutCachedLeft =567
@@ -178,7 +178,7 @@ Begin Form
                     Caption ="選んだ申請を開く"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x1bf979ea99552a45b65c4407b23b40ec
+                        0x5b617dc48a30ad409b153f9e1cb06fba
                     End
 
                     LayoutCachedLeft =567
@@ -204,7 +204,7 @@ Begin Form
                     Caption ="新しく申請する"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0xb920bc9a43ed704f9b1cb4b8c54f5c74
+                        0xabf4dcd377da4e428f19784954bb00d4
                     End
 
                     LayoutCachedLeft =3686
@@ -230,7 +230,7 @@ Begin Form
                     Caption ="メニューへ戻る"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x9004b56145d07447b0fe3be5ee7d6646
+                        0x282430b9ea9c5c499e5e4a51f1485a9f
                     End
 
                     LayoutCachedLeft =6804
@@ -259,7 +259,7 @@ Option Explicit
 ' =====================================================================
 
 Private Sub Form_Open(Cancel As Integer)
-    If 現在の役割() <> "申請者" Then
+    If 現在の役割() <> 役割_申請者 Then
         MsgBox "メニューで、申請者の社員を選んでから開いてください。", vbExclamation
         Cancel = True
     End If

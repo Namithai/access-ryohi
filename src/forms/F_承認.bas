@@ -31,7 +31,7 @@ Private Sub Form_Current()
     Me.btn差し戻し.Visible = 可
     Me.txtコメント.Locked = Not 可
 
-    If Me!状態 = "上長確認中" Then
+    If Me!状態 = 状態_上長確認中 Then
         Me.btn承認.Caption = "承認して経理へ回す"
     Else
         Me.btn承認.Caption = "承認する（最終）"

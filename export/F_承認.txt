@@ -1,7 +1,7 @@
 Version =21
 VersionRequired =20
 PublishOption =1
-Checksum =-627889951
+Checksum =-682941106
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -17,7 +17,7 @@ Begin Form
     Right =2790
     Bottom =3690
     RecSrcDt = Begin
-        0xf7b6371b33a4e640
+        0x7750d8af34a4e640
     End
     RecordSource ="申請"
     Caption ="申請の確認"
@@ -154,7 +154,7 @@ Begin Form
                     Name ="lbl見出し"
                     Caption ="申請の確認（承認・差し戻し）"
                     GUID = Begin
-                        0x79de7ccdf90d464dae2746c9db218030
+                        0xfcd4afba50c0ab4285bc45fed2f2efce
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =170
@@ -171,7 +171,7 @@ Begin Form
                     Name ="lbl申請ID"
                     Caption ="申請番号"
                     GUID = Begin
-                        0x840f24de1f4162449fece8276ef9e187
+                        0x4beb1e027447aa46b154bcec3a6f50f7
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =794
@@ -191,7 +191,7 @@ Begin Form
                     Name ="txt申請ID"
                     ControlSource ="申請ID"
                     GUID = Begin
-                        0x7050db9d0232e845bc6a873f0762832f
+                        0xc2f9894f6953ff4dad96946f51f89604
                     End
 
                     LayoutCachedLeft =1588
@@ -210,7 +210,7 @@ Begin Form
                     Name ="lbl申請者"
                     Caption ="申請者"
                     GUID = Begin
-                        0x743a853d9286434eb7f2b638769774d7
+                        0xd4466298287ecc44a4f90b63d87126be
                     End
                     LayoutCachedLeft =3402
                     LayoutCachedTop =794
@@ -230,7 +230,7 @@ Begin Form
                     BackColor =15921906
                     Name ="txt申請者"
                     GUID = Begin
-                        0xbf907dd0fa8de24499bd7354c809bea5
+                        0xf3ea078d1097d749aa02e90e955a9e80
                     End
 
                     LayoutCachedLeft =4706
@@ -249,7 +249,7 @@ Begin Form
                     Name ="lbl申請日"
                     Caption ="申請日"
                     GUID = Begin
-                        0xbe89351961126c4cb83c183aebf4c484
+                        0x155d5d698590de4084651f1a6f7c8795
                     End
                     LayoutCachedLeft =6917
                     LayoutCachedTop =794
@@ -270,7 +270,7 @@ Begin Form
                     ControlSource ="申請日"
                     Format ="yyyy/mm/dd"
                     GUID = Begin
-                        0xc970b18191b38a439d9654cf7b885004
+                        0x24ec074b2205e44a8b26d279e1067624
                     End
 
                     LayoutCachedLeft =8222
@@ -289,7 +289,7 @@ Begin Form
                     Name ="lbl状態"
                     Caption ="状態"
                     GUID = Begin
-                        0x4ec8fe08c6faa64ba23830fef177cbbb
+                        0xed322ce9faf069438bd3e8a4935aaccc
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =1304
@@ -310,7 +310,7 @@ Begin Form
                     Name ="txt状態"
                     ControlSource ="状態"
                     GUID = Begin
-                        0x4f2fc77100af8a4c8b29e422f15080b0
+                        0xca0b5cb7303cb84187d5942a9a5c3797
                     End
 
                     LayoutCachedLeft =1588
@@ -329,7 +329,7 @@ Begin Form
                     Name ="lbl合計金額"
                     Caption ="合計金額"
                     GUID = Begin
-                        0x3cb6c1f85321cc42a486b6fee922d0a6
+                        0xd532651587c997418a872d6fed5a7271
                     End
                     LayoutCachedLeft =3402
                     LayoutCachedTop =1304
@@ -351,7 +351,7 @@ Begin Form
                     Name ="txt合計金額"
                     Format ="#,##0\\円"
                     GUID = Begin
-                        0x1da3a4200b952344a3a64016b9d5dfdc
+                        0x60865ad179281f43b49db5b08f66a492
                     End
 
                     LayoutCachedLeft =4706
@@ -372,7 +372,7 @@ Begin Form
                     Name ="lbl案内"
                     Caption ="（案内）"
                     GUID = Begin
-                        0xfe5cb5d266b1544da2ca739b1a053590
+                        0xc7e7d0e6f0847e49b08158c8f7ac96dd
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =1814
@@ -391,7 +391,7 @@ Begin Form
                     Name ="lbl明細"
                     Caption ="明細"
                     GUID = Begin
-                        0x349aa05255ddd4409e4d91d6e4419007
+                        0x545e57b6cb50444f85917da1ed76494a
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =2552
@@ -410,7 +410,7 @@ Begin Form
                     LinkChildFields ="申請ID"
                     LinkMasterFields ="申請ID"
                     GUID = Begin
-                        0x3abd0cfd14a4b24cac84e54e8115fbb9
+                        0x45e3818956f4e64bb4fa55291523b6ee
                     End
 
                     LayoutCachedLeft =284
@@ -429,7 +429,7 @@ Begin Form
                     Name ="lbl履歴"
                     Caption ="これまでの記録（差し戻しの理由など）"
                     GUID = Begin
-                        0x5cadbf25d699884b92bc277c837a7b10
+                        0xafa3d90c47b53440831c389e5dd5c5f8
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =5613
@@ -451,7 +451,7 @@ Begin Form
                     RowSourceType ="Table/Query"
                     ColumnWidths ="2268;1984;1418;5954"
                     GUID = Begin
-                        0xc04e25041c166a44a36e37509645f14c
+                        0xa1de7c20c1392140b76db2ed4eddd5ea
                     End
 
                     LayoutCachedLeft =284
@@ -470,7 +470,7 @@ Begin Form
                     Name ="lblコメント"
                     Caption ="コメント（差し戻すときは、理由を必ず書いてください）"
                     GUID = Begin
-                        0x95b4cda0f8ad1249b6819a25a5456cd4
+                        0x498b100fffacb942a80556dbc8b0d61c
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =7484
@@ -489,7 +489,7 @@ Begin Form
                     TabIndex =7
                     Name ="txtコメント"
                     GUID = Begin
-                        0x1ddb5a9b4a17034abb35175c10451f2b
+                        0x60a6b4100bb7ed489e69bee509d908d9
                     End
 
                     LayoutCachedLeft =284
@@ -511,7 +511,7 @@ Begin Form
                     Caption ="承認する"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x9a491bce788b63448d7e3b22b34ba3e7
+                        0x845b14df728d384b8184bc7e75d4f0eb
                     End
 
                     LayoutCachedLeft =284
@@ -537,7 +537,7 @@ Begin Form
                     Caption ="差し戻す"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x8c9fc8256823ea4eb746c5d9d7c8f2ba
+                        0xeddae0288036074da6b9667fa31d1d71
                     End
 
                     LayoutCachedLeft =4820
@@ -563,7 +563,7 @@ Begin Form
                     Caption ="閉じる"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x0ee46765a1b7614592b3da4230608d5a
+                        0xa77d10c29492be4bb1293d29b0a14596
                     End
 
                     LayoutCachedLeft =9356
@@ -617,7 +617,7 @@ Private Sub Form_Current()
     Me.btn差し戻し.Visible = 可
     Me.txtコメント.Locked = Not 可
 
-    If Me!状態 = "上長確認中" Then
+    If Me!状態 = 状態_上長確認中 Then
         Me.btn承認.Caption = "承認して経理へ回す"
     Else
         Me.btn承認.Caption = "承認する（最終）"

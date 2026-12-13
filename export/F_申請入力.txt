@@ -1,7 +1,7 @@
 Version =21
 VersionRequired =20
 PublishOption =1
-Checksum =-1153170289
+Checksum =-1956831150
 Begin Form
     RecordSelectors = NotDefault
     AutoCenter = NotDefault
@@ -12,13 +12,13 @@ Begin Form
     DefaultView =0
     Cycle =1
     Width =12474
-    ItemSuffix =21
+    ItemSuffix =22
     Top =600
     Right =2790
     Bottom =3690
     OnUnload ="[Event Procedure]"
     RecSrcDt = Begin
-        0x28b9121b33a4e640
+        0x05f3b9af34a4e640
     End
     RecordSource ="申請"
     Caption ="申請の入力"
@@ -155,7 +155,7 @@ Begin Form
                     Name ="lbl見出し"
                     Caption ="旅費精算の申請"
                     GUID = Begin
-                        0x8aa5d02daabd9e47aa3b41c2c3b7c2ec
+                        0x5dce982aa6097c458be90819182f73a4
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =170
@@ -172,7 +172,7 @@ Begin Form
                     Name ="lbl申請ID"
                     Caption ="申請番号"
                     GUID = Begin
-                        0xe8526eb65f92ac4e8bc24766dec46ce3
+                        0x1ed15f60a30d9041b329f480c20507c4
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =794
@@ -192,7 +192,7 @@ Begin Form
                     Name ="txt申請ID"
                     ControlSource ="申請ID"
                     GUID = Begin
-                        0xe45ef6e7bef2274687357aecda2cc8ca
+                        0x7b6bceb7970b924aa2c1beb2961d7e7c
                     End
 
                     LayoutCachedLeft =1588
@@ -211,7 +211,7 @@ Begin Form
                     Name ="lbl申請者"
                     Caption ="申請者"
                     GUID = Begin
-                        0x9b8bf403f7f63646bfb8d43274866936
+                        0x77848d79aabe13419b62be2a2d0e6155
                     End
                     LayoutCachedLeft =3402
                     LayoutCachedTop =794
@@ -231,7 +231,7 @@ Begin Form
                     BackColor =15921906
                     Name ="txt申請者"
                     GUID = Begin
-                        0x9fe4e4e25d277140ad316ac93728635d
+                        0x46fb9aba5451a4469c0b6127d41fca77
                     End
 
                     LayoutCachedLeft =4706
@@ -250,7 +250,7 @@ Begin Form
                     Name ="lbl申請日"
                     Caption ="申請日"
                     GUID = Begin
-                        0xc6245b076f1df14fa473a3999f4fcbf4
+                        0x53021e85ec2cb7429ebae1e23b31c3f4
                     End
                     LayoutCachedLeft =6917
                     LayoutCachedTop =794
@@ -271,7 +271,7 @@ Begin Form
                     ControlSource ="申請日"
                     Format ="yyyy/mm/dd"
                     GUID = Begin
-                        0x2551a6782024b143b85a389d00f75879
+                        0xfeef8ad66509df47b45e7d424094ae0a
                     End
 
                     LayoutCachedLeft =8222
@@ -290,7 +290,7 @@ Begin Form
                     Name ="lbl状態"
                     Caption ="状態"
                     GUID = Begin
-                        0x4319536d675e6b45bcb3b20d0999a56a
+                        0xb6eea82b7ea97c45ae4d8f1b68ccb7e1
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =1304
@@ -311,7 +311,7 @@ Begin Form
                     Name ="txt状態"
                     ControlSource ="状態"
                     GUID = Begin
-                        0x8691fed0a8675849b0f652d5a9f099f5
+                        0x6399481819d30f42b7e6a0e72c89bd97
                     End
 
                     LayoutCachedLeft =1588
@@ -330,7 +330,7 @@ Begin Form
                     Name ="lbl合計金額"
                     Caption ="合計金額"
                     GUID = Begin
-                        0x6e6231ce31d78a469a987d1f734d55a9
+                        0x4c93e8273b821c459892d53575eeb7e9
                     End
                     LayoutCachedLeft =3402
                     LayoutCachedTop =1304
@@ -352,7 +352,7 @@ Begin Form
                     Name ="txt合計金額"
                     Format ="#,##0\\円"
                     GUID = Begin
-                        0xac1d53e259e14c4692ce2b8a43ce5374
+                        0xa5d99da38d5bd14d8d8ad7e722d1511f
                     End
 
                     LayoutCachedLeft =4706
@@ -373,7 +373,7 @@ Begin Form
                     Name ="lbl案内"
                     Caption ="（案内）"
                     GUID = Begin
-                        0x4cbe48834f95804fa3f38c7eead78f83
+                        0xcd738f8129a6b04fb75dbc290fe2b76a
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =1814
@@ -392,7 +392,7 @@ Begin Form
                     Name ="lbl明細"
                     Caption ="明細"
                     GUID = Begin
-                        0x720716737dc4544883ec656ca8c75ba9
+                        0x0a5ab4b5ab96a34190fe764a61f5290a
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =2552
@@ -411,7 +411,7 @@ Begin Form
                     LinkChildFields ="申請ID"
                     LinkMasterFields ="申請ID"
                     GUID = Begin
-                        0xb55adbee022373489ac078caaa682c80
+                        0xd596b69dd4b13f4392d396bea4b38f6d
                     End
 
                     LayoutCachedLeft =284
@@ -433,7 +433,7 @@ Begin Form
                     Caption ="明細を1行追加"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x2b26dbe001fda245b91d3a71383962e6
+                        0x8b9bc0094da42a45951d5d13f469e820
                     End
 
                     LayoutCachedLeft =284
@@ -459,12 +459,38 @@ Begin Form
                     Caption ="選んだ明細を削除"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x7e0bcfda8da89b4f8d244de386c694ed
+                        0x0a6b47dcde43774d8cfbb8ab56aeb910
                     End
 
                     LayoutCachedLeft =3402
                     LayoutCachedTop =5613
                     LayoutCachedWidth =6237
+                    LayoutCachedHeight =6180
+                    WebImagePaddingLeft =2
+                    WebImagePaddingTop =2
+                    WebImagePaddingRight =1
+                    WebImagePaddingBottom =1
+                End
+                Begin CommandButton
+                    OverlapFlags =85
+                    TextFontFamily =50
+                    Left =8222
+                    Top =5613
+                    Width =3969
+                    Height =567
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =8
+                    Name ="btn確認"
+                    Caption ="入力内容を確認して保存"
+                    OnClick ="[Event Procedure]"
+                    GUID = Begin
+                        0x463542f2feddfa4d8ede9e7f05ea6493
+                    End
+
+                    LayoutCachedLeft =8222
+                    LayoutCachedTop =5613
+                    LayoutCachedWidth =12191
                     LayoutCachedHeight =6180
                     WebImagePaddingLeft =2
                     WebImagePaddingTop =2
@@ -482,7 +508,7 @@ Begin Form
                     Name ="lbl履歴"
                     Caption ="これまでの記録（差し戻しの理由など）"
                     GUID = Begin
-                        0x05407b13318f9e49892422bdc6508b17
+                        0xb9a0f5f423fcba44936afe349b0e558b
                     End
                     LayoutCachedLeft =284
                     LayoutCachedTop =6350
@@ -499,12 +525,12 @@ Begin Form
                     Top =6747
                     Width =11907
                     Height =1361
-                    TabIndex =8
+                    TabIndex =9
                     Name ="lst履歴"
                     RowSourceType ="Table/Query"
                     ColumnWidths ="2268;1984;1418;5954"
                     GUID = Begin
-                        0xcbc8fa6cdb3cd54fb791cd3cf7176b35
+                        0x3228771a90d56147b0addabb5ab3a88e
                     End
 
                     LayoutCachedLeft =284
@@ -521,12 +547,12 @@ Begin Form
                     Height =624
                     FontSize =12
                     FontWeight =700
-                    TabIndex =9
+                    TabIndex =10
                     Name ="btn申請"
                     Caption ="上長に申請する"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0xc38d5a23d4a15c49bcfe69ceb79b498a
+                        0x1d71f5f2eb86ca4f83d91383fae11325
                     End
 
                     LayoutCachedLeft =284
@@ -547,12 +573,12 @@ Begin Form
                     Height =624
                     FontSize =12
                     FontWeight =700
-                    TabIndex =10
+                    TabIndex =11
                     Name ="btn削除"
                     Caption ="この下書きを削除"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0xc22f35071350bc428488e9975bfc8f90
+                        0x091b6cc90d3a604d92e42d810d2f43eb
                     End
 
                     LayoutCachedLeft =3969
@@ -573,12 +599,12 @@ Begin Form
                     Height =624
                     FontSize =12
                     FontWeight =700
-                    TabIndex =11
+                    TabIndex =12
                     Name ="btn閉じる"
                     Caption ="閉じる"
                     OnClick ="[Event Procedure]"
                     GUID = Begin
-                        0x0ac4de24827c1c4eb7f2bca3ac37cd8a
+                        0xb833a9673f4223498bd3726a90b13f7c
                     End
 
                     LayoutCachedLeft =9356
@@ -614,8 +640,7 @@ Private Sub Form_Current()
 End Sub
 
 Private Function 編集できる() As Boolean
-    編集できる = (Me!状態 = "下書き" Or Me!状態 = "差し戻し") _
-                 And Me!申請者社員ID = 現在の社員ID()
+    編集できる = 直せる状態か(Me!状態) And Me!申請者社員ID = 現在の社員ID()
 End Function
 
 Private Sub 画面を整える()
@@ -636,24 +661,25 @@ Private Sub 画面を整える()
 
     Me.btn明細追加.Visible = 可
     Me.btn明細削除.Visible = 可
+    Me.btn確認.Visible = 可
     Me.btn申請.Visible = 可
-    Me.btn削除.Visible = 可 And (Me!状態 = "下書き")
+    Me.btn削除.Visible = 可 And (Me!状態 = 状態_下書き)
 
     Me.txt申請者 = DLookup("社員名", "社員マスタ", "社員ID=" & Me!申請者社員ID)
     Me.txt合計金額 = 明細の合計(Me!申請ID)
     Me.lst履歴.RowSource = 履歴SQL(Me!申請ID)
 
     Select Case Me!状態
-        Case "下書き"
+        Case 状態_下書き
             Me.lbl案内.Caption = "「明細を1行追加」をクリックして明細を入力し、最後に「上長に申請する」をクリックしてください。" & _
                                  "駅を選ぶと運賃が入ります。区間マスタにない区間は、運賃を手で入力してください（往復のときは往復分）。"
-        Case "差し戻し"
+        Case 状態_差し戻し
             Me.lbl案内.Caption = "差し戻されました。下の「これまでの記録」で理由を確かめ、明細を直してから「上長に申請する」をクリックしてください。"
-        Case "上長確認中"
+        Case 状態_上長確認中
             Me.lbl案内.Caption = "上長が確認しています。確認が終わるまで、この申請は直せません。"
-        Case "経理確認中"
+        Case 状態_経理確認中
             Me.lbl案内.Caption = "経理が確認しています。確認が終わるまで、この申請は直せません。"
-        Case "承認済み"
+        Case 状態_承認済み
             Me.lbl案内.Caption = "承認されました。"
     End Select
 End Sub
@@ -687,10 +713,38 @@ Private Sub btn明細削除_Click()
     明細が変わった
 End Sub
 
+' 入力中の明細を保存し、申請全体をチェックして結果を見せる
+Private Sub btn確認_Click()
+    Dim エラー As String, 注意 As String, 文 As String
+
+    ' 明細の表で入力中の行があれば保存する（保存できないときは、行のチェックが理由を出す）
+    If Not 入力中の明細を保存() Then Exit Sub
+
+    エラー = 申請のエラー(Me!申請ID)
+    注意 = 申請の注意(Me!申請ID)
+
+    If エラー = "" And 注意 = "" Then
+        MsgBox "保存しました。入力内容に問題はありません。" & vbCrLf & _
+               "「上長に申請する」をクリックすると申請できます。", vbInformation
+        Exit Sub
+    End If
+
+    文 = "保存しました。"
+    If エラー <> "" Then 文 = 文 & vbCrLf & vbCrLf & "【申請する前に直してください】" & vbCrLf & エラー
+    If 注意 <> "" Then 文 = 文 & vbCrLf & vbCrLf & "【確かめてください】" & vbCrLf & 注意
+    MsgBox 文, IIf(エラー <> "", vbExclamation, vbInformation)
+End Sub
+
 Private Sub btn申請_Click()
-    Dim 結果 As String
-    If MsgBox("上長に申請します。申請すると、確認が終わるまで直せなくなります。よろしいですか？", _
-              vbYesNo + vbQuestion) = vbNo Then Exit Sub
+    Dim 結果 As String, 注意 As String, 確認文 As String
+
+    If Not 入力中の明細を保存() Then Exit Sub
+
+    確認文 = "上長に申請します。申請すると、確認が終わるまで直せなくなります。よろしいですか？"
+    注意 = 申請の注意(Me!申請ID)
+    If 注意 <> "" Then 確認文 = "【確かめてください】" & vbCrLf & 注意 & vbCrLf & 確認文
+    If MsgBox(確認文, vbYesNo + vbQuestion) = vbNo Then Exit Sub
+
     結果 = 申請する(Me!申請ID, 現在の社員ID())
     If 結果 <> "" Then
         MsgBox 結果, vbExclamation
@@ -718,11 +772,22 @@ Private Sub btn閉じる_Click()
     DoCmd.Close acForm, Me.Name
 End Sub
 
+' 明細の表で入力中の行を保存する。保存できなかったら False。
+Private Function 入力中の明細を保存() As Boolean
+    On Error GoTo Fail
+    If Me.sub明細.Form.Dirty Then Me.sub明細.Form.Dirty = False
+    入力中の明細を保存 = True
+    Exit Function
+Fail:
+    ' 行のチェック（明細の表の BeforeUpdate）が保存を止めたとき。理由はそちらで表示済み。
+    入力中の明細を保存 = False
+End Function
+
 Private Sub Form_Unload(Cancel As Integer)
     ' 明細を1件も入れずに閉じた下書きは、残しておいても使わないので削除する
     If 削除した Then Exit Sub
     If IsNull(Me!申請ID) Then Exit Sub
-    If Me!状態 = "下書き" And DCount("*", "申請明細", "申請ID=" & Me!申請ID) = 0 Then
+    If Me!状態 = 状態_下書き And DCount("*", "申請明細", "申請ID=" & Me!申請ID) = 0 Then
         申請削除 Me!申請ID, 現在の社員ID()
     End If
 End Sub
